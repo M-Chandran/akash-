@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrewAura</title>
+<link href="https://fonts.googleapis.com/css2?family=Lavishly+Yours&family=Niconne&family=Poppins:ital,wght@0,300;0,600;1,300&family=Rochester&display=swap" rel="stylesheet">
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+body{
+  background:#32201B;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:'Poppins',sans-serif;
+  overflow:hidden;
+}
+.container{
+  width:412px;
+  height:917px;
+  position:relative;
+  background:white;
+  overflow:hidden;
+  border-radius:20px;
+  box-shadow:0 0 30px rgba(0,0,0,0.3);
+}
+.header-img{
+  width:455px;
+  height:255px;
+  position:absolute;
+  top:0;
+  left:0;
+  object-fit:cover;
+  box-shadow:0 4px 4px rgba(0,0,0,0.25);
+  animation:fadeIn 2s ease;
+}
+.title{
+  position:absolute;
+  top:98px;
+  left:21px;
+  color:#BFAFA6;
+  font-family:'Lavishly Yours',cursive;
+  font-size:55px;
+  text-shadow:0 4px 4px rgba(0,0,0,0.25);
+  animation:slideDown 1.5s ease;
+}
+.gradient-bar{
+  width:100%;
+  height:28px;
+  background:linear-gradient(270deg, rgba(200,145,22,0.9), rgba(0,0,0,0.9));
+  position:absolute;
+  top:255px;
+  animation:fadeIn 2s ease;
+}
+.main{
+  background:#32201B;
+  position:absolute;
+  top:275px;
+  left:0;
+  width:100%;
+  height:642px;
+  color:#E3C698;
+  padding:20px;
+}
+.tagline{
+  font-family:'Niconne',cursive;
+  font-size:34px;
+  text-align:center;
+  color:white;
+  margin-top:30px;
+  animation:fadeUp 2s ease;
+}
+.quote{
+  margin-top:70px;
+  font-style:italic;
+  font-weight:600;
+  text-shadow:0 4px 4px rgba(0,0,0,0.25);
+  animation:fadeUp 2s ease 0.3s;
+}
+.desc{
+  font-style:italic;
+  font-weight:300;
+  margin-top:50px;
+  font-size:15px;
+  animation:fadeUp 2s ease 0.6s;
+}
+.bottom-desc{
+  font-style:italic;
+  font-weight:300;
+  margin-top:80px;
+  text-align:right;
+  animation:fadeUp 2s ease 0.9s;
+}
+.footer-quote{
+  font-family:'Rochester',cursive;
+  text-align:right;
+  font-size:21px;
+  margin-top:30px;
+  color:#E3C698;
+  animation:fadeUp 2s ease 1.2s;
+}
+.icon{
+  width:32px;
+  height:32px;
+  position:absolute;
+  bottom:30px;
+  cursor:pointer;
+  transition:transform 0.3s ease;
+}
+.icon:hover{
+  transform:scale(1.2);
+}
+.icon.right{
+  right:30px;
+}
+.icon.left{
+  left:30px;
+  transform:rotate(180deg);
+}
+
+/* Animations */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+@keyframes slideDown{
+  from{transform:translateY(-30px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+@keyframes fadeUp{
+  from{transform:translateY(40px);opacity:0;}
+  to{transform:translateY(0);opacity:1;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <img class="header-img" src="https://images.unsplash.com/photo-1510626176961-4b37d6afc1d8?auto=format&fit=crop&w=900&q=80" alt="coffee">
+  <div class="title">BrewAura</div>
+  <div class="gradient-bar"></div>
+
+  <div class="main">
+    <div class="tagline">Sip. Smile.<br>Repeat.</div>
+    <div class="quote">Every cup of coffee is more than just a drink — it’s a moment of joy. Just sip, smile, and repeat.</div>
+    <div class="desc">From the first warm sip to the last drop, let your worries fade and your smile grow a little wider.</div>
+    <div class="bottom-desc">At BrewAura, we believe every coffee stain tells a story — laughter shared, ideas born, and quiet moments cherished.</div>
+    <div class="footer-quote">“Every coffee stain holds a story worth remembering.”</div>
+  </div>
+
+  <div class="icon left">
+    <div style="width:28px;height:21px;background:linear-gradient(90deg,white,#5A5A5A);"></div>
+  </div>
+  <div class="icon right">
+    <div style="width:28px;height:21px;background:linear-gradient(90deg,white,#5A5A5A);"></div>
+  </div>
+</div>
+
+<script>
+const icons=document.querySelectorAll('.icon');
+icons.forEach(icon=>{
+  icon.addEventListener('click',()=>{
+    icon.style.transform='scale(1.5)';
+    setTimeout(()=>icon.style.transform='',300);
+  });
+});
+</script>
+</body>
+</html>
